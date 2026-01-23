@@ -1,0 +1,46 @@
+{% extends "layouts/site.html" %}
+
+{% block title %}
+    Page Not Found - MemEnglish
+{% endblock %}
+
+{% block content %}
+
+<div class="error-page">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="error-number mb-4">404</div>
+                <h2 class="display-5 fw-bold mb-3">Oops! Page Not Found</h2>
+                <p class="fs-5 text-muted mb-4">
+                    This page seems lost — just like a word you forgot!
+                    <br />
+                    Don't worry, we'll help you get back on track.
+                </p>
+                <div class="d-flex gap-3 justify-content-center flex-wrap">
+                    <a href="{{ url_for('site.home') }}" class="btn btn-primary-custom btn-lg">
+                        <i class="fas fa-home me-2"></i> Return to Home
+                    </a>
+                    <a href="{{ url_for('user.dashboard') }}" class="btn btn-outline-custom btn-lg">
+                        <i class="fas fa-layer-group me-2"></i> Go to Dashboard
+                    </a>
+                </div>
+
+                <!-- Fun flashcard illustration -->
+                <div class="mt-5">
+                    <div class="card-flashcard p-4" style="max-width: 400px; margin: 0 auto">
+                        <div class="text-center">
+                            <i class="fas fa-question-circle mb-3" style="font-size: 3rem; color: var(--primary-blue)"></i>
+                            <h5 class="fw-bold mb-2">Did you know?</h5>
+                            <p class="text-muted mb-0">
+                                <em>"Even getting lost is a learning opportunity!"</em>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

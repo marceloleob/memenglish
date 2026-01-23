@@ -1,0 +1,157 @@
+{% extends "layouts/user.html" %}
+
+{% block title %}
+    Flashcards - MemEnglish
+{% endblock %}
+
+{% block nav_flashcards %}active{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid container-flashcard">
+    <!-- Session Header -->
+    <div class="mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-5">
+            <div>
+                <h1 class="display-6 fw-bold mb-1">Practice Session</h1>
+                <p class="text-muted mb-0">Review your vocabulary with flashcards</p>
+            </div>
+            <a href="{{ url_for('user.dashboard') }}" class="btn btn-outline-custom">
+                <i class="fas fa-times me-2"></i> End Session
+            </a>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="card-custom p-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="fw-semibold">Progress</span>
+                <span class="text-muted">
+                    <span id="currentCard">1</span>
+                    /
+                    <span id="totalCards">{{ dailyGoal }}</span>
+                </span>
+            </div>
+            <div class="progress-custom">
+                <div class="progress-bar-custom" id="sessionProgress" style="width: 10%"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flashcard Display --> 
+    <div class="row justify-content-center mb-4">
+        <div class="col-lg-8">
+            <div class="card-flashcard p-5 flashcard-flip" id="flashcardContainer" style="min-height: 400px; cursor: pointer">
+                <div class="flashcard-inner" id="flashcardInner">
+                    <!-- Front Side -->
+                    <div class="flashcard-front">
+                        <div class="text-center">
+                            <span class="badge-custom badge-review mb-3"></span>
+                            <h2 class="display-3 fw-bold mb-3" style="color: var(--primary-blue)" id="wordFront"></h2>
+                            <p class="mt-4 text-muted"><em>Click to see definition</em></p>
+                        </div>
+                    </div>
+
+                    <!-- Back Side -->
+                    <div class="flashcard-back">
+                        <div class="text-center">
+                            <h3 class="fw-bold mb-3" style="color: var(--primary-green)" id="wordBack">Perseverance</h3>
+                            <p class="fs-5 mb-4">
+                                <strong>Definition:</strong>
+                                <span id="definition"></span>
+                            </p>
+                            <div class="text-start bg-light p-3 rounded" style="max-width: 500px; margin: 0 auto">
+                                <p class="mb-0"><strong>Example:</strong></p>
+                                <p class="mb-0 fst-italic" id="example"></p>
+                            </div>
+                            <p class="mt-4 text-muted small"><em>Click to flip back</em></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="d-flex gap-3 justify-content-center flex-wrap">
+                <button class="btn btn-danger-custom btn-lg" onclick="handleResponse('unknown')">
+                    <i class="fas fa-times-circle me-2"></i>
+                    I Don't Know
+                </button>
+                <button class="btn btn-warning-custom btn-lg" onclick="handleResponse('review')">
+                    <i class="fas fa-sync-alt me-2"></i>
+                    Needs Review
+                </button>
+                <button class="btn btn-success-custom btn-lg" onclick="handleResponse('know')">
+                    <i class="fas fa-check-circle me-2"></i>
+                    I Know This
+                </button>
+            </div>
+
+            <!-- Stats Summary -->
+            <div class="card-custom p-3 mt-4">
+                <div class="row text-center">
+                    <div class="col-4">
+                        <div class="stat-number" style="font-size: 1.5rem; color: var(--accent-red)" id="unknownCount">0</div>
+                        <div class="stat-label" style="font-size: 0.85rem">Don't Know</div>
+                    </div>
+                    <div class="col-4">
+                        <div class="stat-number" style="font-size: 1.5rem; color: var(--accent-yellow)" id="reviewCount">0</div>
+                        <div class="stat-label" style="font-size: 0.85rem">Need Review</div>
+                    </div>
+                    <div class="col-4">
+                        <div class="stat-number" style="font-size: 1.5rem; color: var(--primary-green)" id="knowCount">0</div>
+                        <div class="stat-label" style="font-size: 0.85rem">I Know</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid container-flashcard-session-complete" style="display: none">
+    <div class="text-center" style="padding: 4rem 0;">
+        <div class="feature-icon icon-green mx-auto mb-4" style="width: 100px; height: 100px; font-size: 3rem;">
+            <i class="fas fa-trophy"></i>
+        </div>
+        <h1 class="display-4 fw-bold mb-3">Session Complete!</h1>
+        <p class="fs-5 text-muted mb-4">Great job! You've reviewed all of today's flashcards!</p>
+        <div class="row justify-content-center mb-5">
+            <div class="col-md-8">
+                <div class="card-custom p-4">
+                    <h4 class="fw-bold mb-4">Your Results</h4>
+                    <div class="row text-center">
+                        <div class="col-4">
+                            <div class="stat-number" style="color: var(--primary-green);"><span id="statsKnow"></span></div>
+                            <div class="stat-label">Words Known</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stat-number" style="color: var(--accent-yellow);"><span id="statsReview"></span></div>
+                            <div class="stat-label">Need Review</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stat-number" style="color: var(--accent-red);"><span id="statsUnknown"></span></div>
+                            <div class="stat-label">Don't Know</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="{{ url_for('user.flashcard') }}" class="btn btn-primary-custom btn-lg">
+                <i class="fas fa-redo me-2"></i>Practice Again
+            </a>
+            <a href="{{ url_for('user.dashboard') }}" class="btn btn-outline-custom btn-lg">
+                <i class="fas fa-home me-2"></i>Back to Dashboard
+            </a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+    <script src="{{ url_for('static', filename='js/user/flashcard.js') }}"></script>
+{% endblock %}

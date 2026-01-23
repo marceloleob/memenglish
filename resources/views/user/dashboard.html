@@ -1,0 +1,193 @@
+{% extends "layouts/user.html" %}
+
+{% block title %}
+    Dashboard - MemEnglish
+{% endblock %}
+
+{% block nav_dashboard %}active{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+    <!-- Welcome Message -->
+    <div class="mb-5">
+        <h1 class="display-5 fw-bold mb-2">Welcome back, {{ session["fullname"] or 'Student' }}!</h1>
+        <p class="text-muted fs-5">Keep up the great work! Let's continue building your vocabulary.</p>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-6 col-xl-3">
+            <div class="stat-card blue">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div class="stat-details">
+                        <div class="stat-number" style="color: var(--primary-blue)">{{ totalWords }}</div>
+                        <div class="stat-label">Total Words</div>
+                    </div>
+                    <div class="feature-icon icon-blue stat-ico">
+                        <i class="fas fa-book"></i>
+                    </div>
+                </div>
+                <p class="text-muted mb-0 small">
+                    <i class="fas fa-arrow-up me-1" style="color: var(--primary-green)"></i>
+                    {{ totalUserWordsThisWeek }} new this week
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="stat-card green">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div class="stat-details">
+                        <div class="stat-number" style="color: var(--primary-green)">{{ totalUserWordsKnow }}</div>
+                        <div class="stat-label">Known Words</div>
+                    </div>
+                    <div class="feature-icon icon-green stat-ico">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                </div>
+                <p class="text-muted mb-0 small">
+                    <i class="fas fa-trophy me-1" style="color: var(--accent-yellow)"></i>
+                    {{ totalUserWordsKnowPercent }}% mastery rate
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="stat-card yellow">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div class="stat-details">
+                        <div class="stat-number" style="color: var(--accent-yellow)">{{ totalUserWordsNeedsReview }}</div>
+                        <div class="stat-label">To Review</div>
+                    </div>
+                    <div class="feature-icon icon-yellow stat-ico">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                </div>
+                <p class="text-muted mb-0 small">
+                    <i class="fas fa-clock me-1" style="color: var(--accent-yellow)"></i> Due for review today
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="stat-card red">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div class="stat-details">
+                        <div class="stat-number" style="color: var(--accent-red)">{{ totalUserDaysStreak }}</div>
+                        <div class="stat-label">Day Streak</div>
+                    </div>
+                    <div class="feature-icon icon-red stat-ico">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                </div>
+                <p class="text-muted mb-0 small">
+                    <i class="fas fa-star me-1" style="color: var(--accent-yellow)"></i> Your longest streak!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="row g-4 mb-5">
+        <div class="col-lg-8">
+            <div class="card-custom p-4">
+                <h4 class="fw-bold mb-3">
+                    <i class="fas fa-layer-group me-2" style="color: var(--primary-blue)"></i> Ready to Review?
+                </h4>
+                <p class="text-muted mb-4">
+                    You have <strong style="color: var(--accent-yellow)">{{ totalUserWordsNeedsReview }} words</strong> ready for review. Keep your streak alive by practicing today!
+                </p>
+                <a href="{{ url_for('user.words', status='review') }}" class="btn btn-primary-custom btn-lg">
+                    <i class="fas fa-play-circle me-2"></i> Start Review Now
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card-custom p-4 text-center" style="background: linear-gradient(135deg, rgba(82, 201, 125, 0.1), rgba(125, 219, 154, 0.1))">
+                <i class="fas fa-trophy mb-3" style="font-size: 3rem; color: var(--accent-yellow)"></i>
+                <h5 class="fw-bold mb-2">Great Progress!</h5>
+                <p class="text-muted mb-0">
+                    You've learned <strong>{{ totalUserWordsThisWeek }} new words</strong> this week. Keep it up!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card-custom p-4">
+                <h5 class="fw-bold mb-5">
+                    <i class="fas fa-chart-line me-2" style="color: var(--primary-green)"></i> Progress
+                </h5>
+                <div class="progress-custom mb-3">
+                    <div class="progress-bar-custom" style="width: {{ overallMasteryPercent }}%; background: linear-gradient(90deg, var(--primary-blue), var(--blue-light))"></div>
+                </div>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="text-muted">Overall Mastery</span>
+                    <strong style="color: var(--primary-blue)">{{ overallMasteryPercent }}%</strong>
+                </div>
+
+                <hr class="my-5" />
+
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Words Learned</span>
+                        <strong>{{ totalUserWordsKnow }} / {{ totalWords }}</strong>
+                    </div>
+                    <div class="progress-custom">
+                        <div class="progress-bar-custom" style="width: {{ totalKnowByOverallMasteryPercent }}%; background: linear-gradient(90deg, var(--primary-green), var(--green-light))"></div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Nees Review</span>
+                        <strong>{{ totalUserWordsNeedsReview }} / {{ totalWords }}</strong>
+                    </div>
+                    <div class="progress-custom">
+                        <div class="progress-bar-custom" style="width: {{ totalUserWordsNeedsReviewPercent }}%; background: linear-gradient(90deg, var(--accent-yellow), var(--yellow-light))"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card-custom px-4 pt-4 pb-3">
+                <h5 class="fw-bold mb-4">
+                    <i class="fas fa-history me-2" style="color: var(--primary-blue)"></i>
+                    Recent Words
+                </h5>
+                <div class="list-group list-group-flush">
+                    {% for item in recentWords %}
+                    <div class="list-group-item border-0 px-0 py-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1 fw-semibold">{{ item.words.word }}</h6>
+                                <small class="text-muted">{{ item.words.example }}</small>
+                            </div>
+                            <span class="badge-custom badge-{{ item.progress.status }}">{{ item.progress.status }}</span>
+                        </div>
+                    </div>
+                    {% else %}
+                        <div class="text-center py-5">
+                            <div class="feature-icon icon-blue mx-auto mb-3" style="width: 56px; height: 56px; font-size: 1.6rem;">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                            <p class="text-muted pt-3 pb-5">
+                                Looks like you haven't added any words yet!
+                            </p>
+                            <a href="{{ url_for('user.flashcard') }}" class="btn btn-primary-custom btn-sm">
+                                <i class="fas fa-plus me-2"></i> Start playing Flashcards
+                            </a>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

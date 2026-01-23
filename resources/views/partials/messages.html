@@ -1,0 +1,38 @@
+<div class="row justify-content-center pb-4">
+    <div class="col-md-12">
+        {% with errors = get_flashed_messages(category_filter=["error"]) %}
+            {% if errors %}
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    {% if errors | length > 1 %}
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="fa-solid fa-triangle-exclamation me-2"></i>
+                            <strong class="fs-6">Errors:</strong>
+                        </div>
+                        <ul class="mb-0 small ps-4">
+                            {% for msg in errors %}
+                                <li>{{ msg }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <i class="fa-solid fa-triangle-exclamation me-2"></i>
+                        <strong class="fs-6">Error:</strong>
+                        <p class="mb-0 small ps-4">{{ errors[0] }}</p>
+                    {% endif %}
+                    <button type="button" class="btn-close small" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% with success = get_flashed_messages(category_filter=["success"]) %}
+            {% if success %}
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="fa-solid fa-circle-check"></i>
+                    {% for msg in success %}
+                        {{ msg }}
+                    {% endfor %}
+                    <button type="button" class="btn-close small" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endif %}
+        {% endwith %}
+    </div>
+</div>

@@ -1,0 +1,213 @@
+{% extends "layouts/user.html" %}
+
+{% block title %}
+    My Words - MemEnglish
+{% endblock %}
+
+{% block nav_words %}active{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+    <!-- Page Header -->
+    <div class="mb-5">
+        <h1 class="display-6 fw-bold mb-1">My Vocabulary</h1>
+        <p class="text-muted">Track and manage all your learning words</p>
+    </div>
+
+    <!-- Filters and Search -->
+    <div class="card-custom-no-hover p-4 mb-4">
+        <form action="{{ url_for('user.words') }}" method="GET" id="formWords">
+            <div class="row g-3 align-items-end">
+
+                <div class="col-md-3">
+                    <label for="levelFilter" class="form-label visually-hidden">Level</label>
+                    <select class="form-control" id="level" name="level" onchange="this.form.submit()">
+                        <option value="" {% if not level %}selected{% endif %}>All Levels</option>
+                        <option value="A1" {% if level == 'A1' %}selected{% endif %}>A1</option>
+                        <option value="A2" {% if level == 'A2' %}selected{% endif %}>A2</option>
+                        <option value="B1" {% if level == 'B1' %}selected{% endif %}>B1</option>
+                        <option value="B2" {% if level == 'B2' %}selected{% endif %}>B2</option>
+                        <option value="C1" {% if level == 'C1' %}selected{% endif %}>C1</option>
+                        <option value="C2" {% if level == 'C2' %}selected{% endif %}>C2</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="statusFilter" class="form-label visually-hidden">Status</label>
+                    <select class="form-control" id="status" name="status" onchange="this.form.submit()">
+                        <option value="" {% if not status %}selected{% endif %}>All Status</option>
+                        <option value="know" {% if status == 'know' %}selected{% endif %}>Known</option>
+                        <option value="review" {% if status == 'review' %}selected{% endif %}>Needs Review</option>
+                        <option value="unknown" {% if status == 'unknown' %}selected{% endif %}>Unknown</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="orderBy" class="form-label visually-hidden">Sort By</label>
+                    <select class="form-control" id="order_by" name="order_by" onchange="this.form.submit()">
+                        <option value="word_asc" {% if orderBy == 'word_asc' %}selected{% endif %}>Alphabetical (ASC)</option>
+                        <option value="word_desc" {% if orderBy == 'word_desc' %}selected{% endif %}>Alphabetical (DESC)</option>
+                        <option value="seen_asc" {% if not orderBy or orderBy == 'seen_asc' %}selected{% endif %}>Last Reviewed (Newest)</option>
+                        <option value="seen_desc" {% if orderBy == 'seen_desc' %}selected{% endif %}>Last Reviewed (Oldest)</option>
+                        <option value="random" {% if orderBy == 'random' %}selected{% endif %}>Random</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label for="perPage" class="form-label visually-hidden">Words per Page</label>
+                    <select class="form-control" id="per_page" name="per_page" onchange="this.form.submit()">
+                        {% for size in [10, 25, 50, 100] %}
+                            <option value="{{ size }}" {% if size == perPage %}selected{% endif %}>{{ size }} per page</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-1">
+                    <a href="{{ url_for('user.words') }}" class="btn btn-outline-custom w-100 h-100" title="Reset filters">
+                        <i class="fas fa-redo"></i>
+                    </a>
+                </div>
+            </div>
+            <input type="hidden" name="page" value="{{ page }}" />
+        </form>
+    </div>
+
+    <!-- Words Table -->
+    <div class="table-custom">
+        <table class="table mb-0" id="wordsTable">
+            <thead>
+                <tr>
+                    <th width="20%" class="text-center">Word</th>
+                    <th width="10%" class="text-center">Level</th>
+                    <th width="30%" class="text-center">Definition</th>
+                    <th width="10%" class="text-center">Status</th>
+                    <th width="20%" class="text-center">Last Reviewed</th>
+                    <th width="10%" class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="wordsTableBody">
+                {% for data in words %}
+                    <tr>
+                        <td class="text-center">
+                            <div class="fw-semibold" style="color: var(--primary-blue)">{{ data.words.word }}</div>
+                        </td>
+                        <td class="text-center">
+                            <span class="badge-custom" style="background: var({{ data.words.level_bg_badge }}); color: var({{ data.words.level_badge }})">{{ data.words.level }}</span>
+                        </td>
+                        <td class="text-center">{{ data.words.translation }}</td>
+                        <td class="text-center"><span class="badge-custom badge-{{ data.progress.status }}">{{ data.progress.status }}</span></td>
+                        <td class="text-center"><small class="text-muted">{{ data.progress.last_seen_at }}</small></td>
+                        <td class="text-center">
+                            <button class="btn btn-sm btn-outline-custom" onclick="viewWord('{{ data.words.word }}')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center no-words">No words found</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    {% set showing_count = pagination.words | length %}
+    {% if showing_count > 0 %}
+    <div class="d-flex justify-content-between align-items-center mt-4">
+        <div class="text-muted">
+            Showing <strong id="showingCount">{{ showing_count }}</strong> of <strong>{{ pagination.total_items }}</strong> words
+        </div>
+        <nav>
+            <ul class="pagination mb-0">
+                <!-- Previous -->
+                <li class="page-item {% if pagination.current_page == 1 %}disabled{% endif %}">
+                    <a class="page-link" href="{{ previousUrl }}" style="border-radius: 8px 0 0 8px">Previous</a>
+                </li>
+                <!-- Previous -->
+
+                <!-- Page Numbers -->
+                {% for pageNumber in range(1, pagination.total_pages + 1) %}
+                    <li class="page-item {% if pageNumber == pagination.current_page %}active{% endif %}">
+                        <a
+                            class="page-link"
+                            href="{{ url + '&page=' + pageNumber | string }}"
+                            {% if pageNumber == pagination.current_page %}
+                                style="background: var(--primary-blue); border-color: var(--primary-blue)"
+                            {% endif %}
+                        >{{ pageNumber }}</a>
+                    </li>
+                {% endfor %}
+                <!-- Page Numbers -->
+
+                <!-- Next -->
+                <li class="page-item {% if pagination.current_page == pagination.total_pages %}disabled{% endif %}">
+                    <a class="page-link" href="{{ nextUrl }}" style="border-radius: 0 8px 8px 0">Next</a>
+                </li>
+                <!-- Next -->
+            </ul>
+        </nav>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Word Detail -->
+<div class="modal fade" id="wordDetailModal" tabindex="-1" aria-labelledby="wordDetailModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header" style="background-color: var(--light-bg); border-bottom: 1px solid var(--border-color);">
+                <h5 class="modal-title fw-bold" id="wordDetailModalLabel">
+                    <i class="fas fa-search me-2" style="color: var(--primary-blue)"></i>
+                    Word Details
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-5">
+                <div id="modalContent">
+                    <div class="text-center py-5" id="loadingSpinner">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <p class="text-muted mt-2">Fetching word details and external data...</p>
+                    </div>
+
+                    <div id="detailsContainer" style="display: none;">
+                        <h2 class="display-5 fw-bold mb-1" id="wordTitle"></h2>
+                        <p class="text-muted fs-5 mb-3" id="wordTranslation"></p>
+
+                        <div class="d-flex align-items-center mb-4 gap-3">
+                            <span class="badge-custom" id="wordLevel" style="font-size: 1rem;"></span>
+
+                            <a id="youglishLink" href="#" target="_blank" class="btn btn-sm btn-outline-custom">
+                                <i class="fas fa-volume-up me-1"></i> Practice Pronunciation
+                            </a>
+                        </div>
+
+                        <hr>
+
+                        <h5 class="fw-bold mb-2 mt-4 text-secondary">
+                            <i class="fa-solid fa-comment-dots me-2"></i> Example Sentence
+                        </h5>
+                        <blockquote class="blockquote small" id="wordExample">
+                            <p class="mb-0 fst-italic"></p>
+                        </blockquote>
+
+                        <hr>
+
+                        <h5 class="fw-bold mb-3 mt-4 text-success">
+                            <i class="fas fa-globe me-2"></i> External Dictionary API
+                        </h5>
+                        <div id="apiDataContainer">
+                            <p class="text-muted small" id="apiDataPlaceholder">Loading external definitions...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Word Detail -->
+
+{% endblock %}
+
+{% block extra_scripts %}
+    <script src="{{ url_for('static', filename='js/user/words.js') }}"></script>
+{% endblock %}

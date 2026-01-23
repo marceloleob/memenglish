@@ -1,0 +1,75 @@
+{% extends "layouts/site.html" %}
+
+{% block title %}
+    Create Account - MemEnglish
+{% endblock %}
+
+{% block content %}
+
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="text-center mb-4">
+            <div class="feature-icon icon-green mx-auto mb-3" style="width: 70px; height: 70px">
+                <i class="fas fa-user-plus"></i>
+            </div>
+            <h2 class="fw-bold mb-2">Join MemEnglish</h2>
+            <p class="text-muted">Start improving your English today!</p>
+        </div>
+
+        <form action="{{ url_for('site.register') }}" method="POST" id="formRegister">
+            <div class="mb-3">
+                <label for="fullname" class="form-label fw-semibold">
+                    <i class="fas fa-id-card me-2" style="color: var(--primary-green)"></i>
+                    Full Name
+                </label>
+                <input type="text" class="form-control" id="fullname" name="fullname" placeholder="Enter your full name" autocomplete="off" autofocus />
+            </div>
+
+            <div class="mb-3">
+                <label for="username" class="form-label fw-semibold">
+                    <i class="fas fa-user me-2" style="color: var(--primary-green)"></i>
+                    Username
+                </label>
+                <input type="text" class="form-control" id="username" name="username" placeholder="Choose a username" autocomplete="off" />
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label fw-semibold">
+                    <i class="fas fa-lock me-2" style="color: var(--primary-green)"></i>
+                    Password
+                </label>
+                <input type="password" class="form-control" id="password" name="password" placeholder="Create a strong password" />
+            </div>
+
+            <div class="mb-4">
+                <label for="confirmation" class="form-label fw-semibold">
+                    <i class="fas fa-check-circle me-2" style="color: var(--primary-green)"></i>
+                    Confirm Password
+                </label>
+                <input type="password" class="form-control" id="confirmation" name="confirmation" placeholder="Confirm your password" />
+                <div id="passwordError" class="text-danger mt-2" style="display: none; font-size: 0.9rem">
+                    <i class="fas fa-exclamation-circle me-1"></i>
+                    Passwords do not match!
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-success-custom w-100 mb-3">
+                <i class="fas fa-rocket me-2"></i>
+                Create Account
+            </button>
+
+            <div class="text-center">
+                <p class="text-muted mb-0">
+                    Already have an account?
+                    <a href="{{ url_for('site.login') }}" class="fw-semibold" style="color: var(--primary-blue); text-decoration: none">Log in here</a>
+                </p>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+    <script src="{{ url_for('static', filename='js/site/register.js') }}"></script>
+{% endblock %}

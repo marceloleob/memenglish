@@ -1,0 +1,241 @@
+{% extends "layouts/site.html" %}
+
+{% block title %}
+    MemEnglish - Master English Vocabulary with Smart Flashcards
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="abstract-shape shape-1"></div>
+    <div class="abstract-shape shape-2"></div>
+    <div class="abstract-shape shape-3"></div>
+
+    <div class="container hero-content">
+        <div class="row align-items-center">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="hero-title">Improve Your English One Word at a Time</h1>
+                <p class="hero-subtitle">Practice vocabulary with flashcards designed to help you remember faster. Build confidence and fluency through proven learning techniques.</p>
+                <div class="d-flex gap-3 justify-content-center flex-wrap">
+                    {% if session["user_id"] %}
+                        <a href="{{ url_for('user.flashcard') }}" class="btn btn-primary-custom btn-lg">
+                            <i class="fas fa-layer-group me-2"></i> Flashcards
+                        </a>
+                    {% else %}
+                        <a href="{{ url_for('site.register') }}" class="btn btn-primary-custom btn-lg">
+                            <i class="fas fa-rocket me-2"></i> Start Learning
+                        </a>
+                    {% endif %}
+                    <a href="#features" class="btn btn-outline-custom btn-lg">
+                        <i class="fas fa-info-circle me-2"></i> Learn More
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold mb-3">Why Choose MemEnglish?</h2>
+            <p class="text-muted fs-5">Effective tools to accelerate your vocabulary learning journey</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Feature 1 -->
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="feature-icon icon-green">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Smart Flashcards</h4>
+                    <p class="text-muted">Interactive flashcards that adapt to your learning pace. Review words when you need them most.</p>
+                </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="feature-icon icon-yellow">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Progress Tracking</h4>
+                    <p class="text-muted">Monitor your improvement with detailed statistics. See how many words you've mastered.</p>
+                </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="feature-icon icon-red">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Daily Motivation</h4>
+                    <p class="text-muted">Build learning streaks to stay motivated. Consistent practice leads to real results.</p>
+                </div>
+            </div>
+
+            <!-- Feature 4 -->
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="feature-icon icon-blue">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Spaced Repetition</h4>
+                    <p class="text-muted">Science-backed learning method that helps you remember vocabulary for the long term.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="py-5" style="background: linear-gradient(135deg, rgba(74, 144, 226, 0.03), rgba(82, 201, 125, 0.03))">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold mb-3">How It Works</h2>
+            <p class="text-muted fs-5">Three simple steps to vocabulary mastery</p>
+        </div>
+
+        <div class="row g-4 align-items-center">
+            <div class="col-md-4">
+                <div class="card-custom p-4 text-center">
+                    <div class="feature-icon icon-blue mx-auto mb-3" style="width: 60px; height: 60px">
+                        <strong style="font-size: 1.5rem">1</strong>
+                    </div>
+                    <h5 class="fw-bold mb-2">Create Your Account</h5>
+                    <p class="text-muted mb-0">Sign up in seconds and start learning immediately. No complicated setup required.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card-custom p-4 text-center">
+                    <div class="feature-icon icon-green mx-auto mb-3" style="width: 60px; height: 60px">
+                        <strong style="font-size: 1.5rem">2</strong>
+                    </div>
+                    <h5 class="fw-bold mb-2">Practice Daily</h5>
+                    <p class="text-muted mb-0">Review flashcards for just 10 minutes a day. Mark words you know and those you need to review.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card-custom p-4 text-center">
+                    <div class="feature-icon icon-yellow mx-auto mb-3" style="width: 60px; height: 60px">
+                        <strong style="font-size: 1.5rem">3</strong>
+                    </div>
+                    <h5 class="fw-bold mb-2">Watch Your Progress</h5>
+                    <p class="text-muted mb-0">Track your growing vocabulary and celebrate milestones as you learn.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="card-custom text-center p-5" style="background: linear-gradient(135deg, rgba(74, 144, 226, 0.1), rgba(82, 201, 125, 0.1))">
+            <h2 class="display-5 fw-bold mb-3">Ready to Start Learning?</h2>
+            <p class="fs-5 text-muted mb-4">Don't fall behind, come and improve your English vocabulary with the Spaced Repetition method!</p>
+            {% if session["user_id"] %}
+                <a href="{{ url_for('user.flashcard') }}" class="btn btn-primary-custom btn-lg">
+                    <i class="fas fa-play-circle me-2"></i> Go to practice!
+                </a>
+            {% else %}
+                <a href="{{ url_for('site.register') }}" class="btn btn-success-custom btn-lg">
+                    <i class="fas fa-user-plus me-2"></i> Create an Account
+                </a>
+                <p class="mt-3 mb-0 text-muted">
+                    <small>
+                        Already have an account?
+                        <a href="{{ url_for('site.login') }}" class="fw-semibold" style="color: var(--primary-blue)">Log in here</a>
+                    </small>
+                </p>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Benefits Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <h2 class="display-5 fw-bold mb-4">Learn Vocabulary That Sticks</h2>
+                <p class="fs-5 text-muted mb-4">MemEnglish uses proven learning techniques to help you remember words longer. Our spaced repetition system shows you words right before you're about to forget them.</p>
+                <ul class="list-unstyled">
+                    <li class="mb-3 d-flex align-items-start">
+                        <i class="fas fa-check-circle me-3 mt-1" style="color: var(--accent-red); font-size: 1.2rem"></i>
+                        <span>
+                            <strong>Personalized learning:</strong>
+                            Focus on words you struggle with
+                        </span>
+                    </li>
+                    <li class="mb-3 d-flex align-items-start">
+                        <i class="fas fa-check-circle me-3 mt-1" style="color: var(--accent-red); font-size: 1.2rem"></i>
+                        <span>
+                            <strong>Track progress:</strong>
+                            See your vocabulary grow day by day
+                        </span>
+                    </li>
+                    <li class="mb-3 d-flex align-items-start">
+                        <i class="fas fa-check-circle me-3 mt-1" style="color: var(--accent-red); font-size: 1.2rem"></i>
+                        <span>
+                            <strong>Learn while having fun:</strong>
+                            Play while you learn
+                        </span>
+                    </li>
+                    <li class="mb-3 d-flex align-items-start">
+                        <i class="fas fa-check-circle me-3 mt-1" style="color: var(--accent-red); font-size: 1.2rem"></i>
+                        <span>
+                            <strong>Study anywhere:</strong>
+                            Works on all devices
+                        </span>
+                    </li>
+                </ul>
+            </div>
+            <div class="col-lg-6">
+                <div class="card-flashcard p-5">
+                    <div class="text-center">
+                        <h3 class="display-4 fw-bold mb-3" style="color: var(--primary-blue)">{{ data.word }}</h3>
+                        <p class="fs-5 text-muted">{{ data.translation }}</p>
+                        <p class="mt-4 mb-0">
+                            <em>"{{ data.example }}"</em>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<!--
+<section class="py-5" style="background: var(--text-dark); color: white">
+    <div class="container">
+        <div class="row text-center g-4">
+            <div class="col-md-3">
+                <div class="stat-number" style="color: white">5,000+</div>
+                <div class="stat-label" style="color: rgba(255, 255, 255, 0.7)">Active Learners</div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-number" style="color: white">100,000+</div>
+                <div class="stat-label" style="color: rgba(255, 255, 255, 0.7)">Words Learned</div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-number" style="color: white">250,000+</div>
+                <div class="stat-label" style="color: rgba(255, 255, 255, 0.7)">Cards Reviewed</div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-number" style="color: white">4.8★</div>
+                <div class="stat-label" style="color: rgba(255, 255, 255, 0.7)">Average Rating</div>
+            </div>
+        </div>
+    </div>
+</section>
+-->
+
+{% endblock %}
